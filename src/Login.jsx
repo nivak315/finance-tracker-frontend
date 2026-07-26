@@ -10,11 +10,14 @@ export default function Login({ onLoginSuccess }) {
     e.preventDefault();
     const endpoint = isSignUp ? "/auth/signup" : "/auth/login";
     try {
-      const response = await fetch(`http://localhost:8080/api${endpoint}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
+      const response = await fetch(
+        `https://finance-tracker-backend-w36w.onrender.com/api${endpoint}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        },
+      );
 
       if (response.ok) {
         if (isSignUp) {

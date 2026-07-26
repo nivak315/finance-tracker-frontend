@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8080/api";
+const API_URL = "https://finance-tracker-backend-w36w.onrender.com";
 
 export const request = async (endpoint, method = "GET", body = null) => {
   const token = localStorage.getItem("token");

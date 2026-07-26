@@ -98,7 +98,7 @@ export default function Dashboard() {
       const token = localStorage.getItem("token");
 
       // Attaches active state selections to target URL query string
-      const targetUrl = `http://localhost:8080/api/transactions/export?month=${selectedMonth}&year=${selectedYear}`;
+      const targetUrl = `https://finance-tracker-backend-w36w.onrender.com/api/transactions/export?month=${selectedMonth}&year=${selectedYear}`;
 
       const response = await fetch(targetUrl, {
         method: "GET",
