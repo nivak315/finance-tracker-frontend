@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { request } from "./api";
 import {
   BarChart,
@@ -40,25 +40,25 @@ export default function Dashboard() {
     currentLocalDate.getFullYear(),
   );
 
-  const loadTransactions = async () => {
+  const loadTransactions = useCallback(async () => {
     try {
-      const data = await request("/transactions");
+      const data = await request("/api/transactions");
       setTransactions(data);
     } catch {
       alert(
         "Could not fetch the data. Please log out and sign back in to renew your token.",
       );
     }
-  };
+  }, []);
 
   useEffect(() => {
     loadTransactions();
-  }, []);
+  }, [loadTransactions]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await request("/transactions", "POST", form);
+      await request("/api/transactions", "POST", form);
       setForm({
         description: "",
         amount: "",
@@ -74,7 +74,7 @@ export default function Dashboard() {
 
   const handleDelete = async (id) => {
     try {
-      await request(`/transactions/${id}`, "DELETE");
+      await request(`/api/transactions/${id}`, "DELETE");
       loadTransactions();
     } catch {
       alert("Failed to delete transaction");
